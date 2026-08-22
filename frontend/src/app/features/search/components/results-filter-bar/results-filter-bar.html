@@ -1,0 +1,48 @@
+<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+  <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1">
+    @for (tab of mediaTypeTabs; track tab.value) {
+      <button
+        type="button"
+        class="rounded-md px-3 py-1.5 text-sm font-medium transition"
+        [class]="
+          filters().mediaType === tab.value
+            ? 'bg-white text-slate-900 shadow-sm'
+            : 'text-slate-500 hover:text-slate-700'
+        "
+        (click)="onMediaTypeChange(tab.value)"
+      >
+        {{ translation.t(tab.labelKey) }}
+      </button>
+    }
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <label class="flex items-center gap-2 text-sm text-slate-600">
+      <span class="font-medium text-slate-500">{{ translation.t('filters.minDays') }}</span>
+      <select
+        class="rounded-lg border border-slate-300 bg-white py-1.5 ps-2 pe-7 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+        (change)="onMinDaysChange($any($event.target).value)"
+      >
+        @for (option of minDaysOptions; track option.value) {
+          <option [value]="option.value" [selected]="option.value === filters().minDays">
+            {{ translation.t(option.labelKey) }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label class="flex items-center gap-2 text-sm text-slate-600">
+      <span class="font-medium text-slate-500">{{ translation.t('filters.sortBy') }}</span>
+      <select
+        class="rounded-lg border border-slate-300 bg-white py-1.5 ps-2 pe-7 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+        (change)="onSortByChange($any($event.target).value)"
+      >
+        @for (option of sortByOptions; track option.value) {
+          <option [value]="option.value" [selected]="option.value === filters().sortBy">
+            {{ translation.t(option.labelKey) }}
+          </option>
+        }
+      </select>
+    </label>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<span
+  class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-bold shadow-lg ring-1 ring-white/40"
+  [class]="tierClasses()"
+  title="Winning Score -- see the ad's signals for why it ranked here"
+>
+  {{ score() | number: '1.0-0' }}
+</span>

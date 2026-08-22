@@ -1,0 +1,9 @@
+@if (ads().length) {
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    @for (ad of ads(); track ad.id) {
+      <app-ad-card [ad]="ad" [pageName]="ad.pageName ?? null" (savedChanged)="savedChanged.emit($event)" />
+    }
+  </div>
+} @else {
+  <app-empty-state icon="inbox" [title]="translation.t(emptyTitleKey())" [message]="translation.t(emptyMessageKey())" />
+}

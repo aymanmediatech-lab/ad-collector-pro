@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe6fe;
+  --color-brand-200: #bfd3fe;
+  --color-brand-300: #93b4fd;
+  --color-brand-400: #608bfa;
+  --color-brand-500: #3b66f5;
+  --color-brand-600: #2547ea;
+  --color-brand-700: #1e37d6;
+  --color-brand-800: #1f30ad;
+  --color-brand-900: #202e88;
+  --font-sans: 'Cairo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+  font-family: var(--font-sans);
+}
+
+/* Soft gradient mesh background used behind the app shell -- several radial
+   blobs of the brand palette on a light slate base, subtle enough to sit
+   behind cards and text in both LTR and RTL without extra mirroring. */
+.gradient-mesh-bg {
+  position: relative;
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(50% 40% at 12% 8%, rgba(59, 102, 245, 0.16) 0%, transparent 100%),
+    radial-gradient(45% 35% at 88% 12%, rgba(147, 51, 234, 0.14) 0%, transparent 100%),
+    radial-gradient(55% 45% at 50% 100%, rgba(37, 71, 234, 0.1) 0%, transparent 100%);
+}
+
+/* Tailwind v4's logical utilities (start, end, ps, pe, ms, me, text-start,
+   text-end) already flip correctly with the `dir` attribute set by
+   TranslationService, so no extra [dir="rtl"] overrides are needed for
+   spacing/alignment here. */

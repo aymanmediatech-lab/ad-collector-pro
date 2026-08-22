@@ -1,0 +1,120 @@
+<div class="mx-auto flex min-h-screen max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
+  <header class="flex flex-col items-start gap-4 py-4 text-start sm:items-center sm:text-center">
+    <span
+      class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50/80 px-4 py-1.5 text-xs font-bold text-brand-700 shadow-sm"
+    >
+      {{ translation.t('hero.badge') }}
+    </span>
+    <h1
+      class="max-w-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl lg:text-5xl"
+    >
+      {{ translation.t('hero.title') }}
+    </h1>
+    <p class="max-w-2xl text-sm text-slate-500 sm:text-base">
+      {{ translation.t('hero.subtitle') }}
+    </p>
+  </header>
+
+  <section class="rounded-2xl border border-white/60 bg-white/40 p-3 shadow-xl shadow-slate-900/5 backdrop-blur-md sm:p-4">
+    <app-search-bar [loading]="loading()" (search)="onSearch($event)" />
+  </section>
+
+  @if (loading()) {
+    <app-skeleton-grid [count]="8" />
+  } @else if (errorMessage()) {
+    <app-empty-state icon="alert" [title]="translation.t('empty.error.title')" [message]="errorMessage()!" />
+  } @else if (job(); as currentJob) {
+    @if (currentJob.status === 'Failed') {
+      <app-empty-state
+        icon="alert"
+        [title]="translation.t('empty.failed.title')"
+        [message]="currentJob.errorMessage ?? translation.t('empty.failed.message')"
+      />
+    } @else {
+      <section class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+          <div class="flex flex-wrap items-center gap-2">
+            @if (currentJob.advertiser; as advertiser) {
+              <span class="font-semibold text-slate-900">{{ advertiser.pageName }}</span>
+              <span class="text-slate-400"> · {{ currentJob.totalAdsFound }} {{ translation.t('results.adsCollected') }}</span>
+              <span class="text-slate-400"> · {{ currentJob.countryCodes || translation.t('results.global') }}</span>
+            }
+            @if (currentJob.isCached) {
+              <span
+                class="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700"
+              >
+                {{
+                  cachedHoursAgo() && cachedHoursAgo()! > 0
+                    ? translation.t('results.cachedBadge', { hours: cachedHoursAgo()! })
+                    : translation.t('results.cachedBadgeJustNow')
+                }}
+              </span>
+            }
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+              [disabled]="loading()"
+              (click)="onForceRefresh()"
+            >
+              <svg
+                class="h-3.5 w-3.5"
+                [class.animate-spin]="forceRefreshing()"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
+                />
+              </svg>
+              {{ forceRefreshing() ? translation.t('results.forceRefreshing') : translation.t('results.forceRefresh') }}
+            </button>
+            <a
+              [href]="exportUrl(currentJob.id, 'csv')"
+              download
+              class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+            >
+              {{ translation.t('results.exportCsv') }}
+            </a>
+            <a
+              [href]="exportUrl(currentJob.id, 'json')"
+              download
+              class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+            >
+              {{ translation.t('results.exportJson') }}
+            </a>
+          </div>
+        </div>
+
+        <app-stats-bar [ads]="winningAds()" />
+
+        <app-results-filter-bar [filters]="filters()" (filtersChanged)="onFiltersChanged($event)" />
+
+        @if (filtersLoading()) {
+          <app-skeleton-grid [count]="8" />
+        } @else if (winningAds().length === 0 && filters().minDays > 0) {
+          <app-empty-state
+            icon="inbox"
+            [title]="translation.t('empty.noMatch.title')"
+            [message]="translation.t('empty.noMatch.message')"
+            [actionLabel]="translation.t('empty.noMatch.action')"
+            (action)="onShowAllAds()"
+          />
+        } @else {
+          <app-winning-ads-grid [ads]="winningAds()" />
+        }
+      </section>
+    }
+  } @else {
+    <app-empty-state
+      icon="search"
+      [title]="translation.t('empty.search.title')"
+      [message]="translation.t('empty.search.message')"
+    />
+  }
+</div>

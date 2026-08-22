@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="AdCollectorPro.API/AdCollectorPro.API.csproj" />
+  <Project Path="AdCollectorPro.Application/AdCollectorPro.Application.csproj" />
+  <Project Path="AdCollectorPro.Application.Tests/AdCollectorPro.Application.Tests.csproj" />
+  <Project Path="AdCollectorPro.Domain/AdCollectorPro.Domain.csproj" />
+  <Project Path="AdCollectorPro.Infrastructure/AdCollectorPro.Infrastructure.csproj" />
+</Solution>

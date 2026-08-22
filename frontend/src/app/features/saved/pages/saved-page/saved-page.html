@@ -1,0 +1,19 @@
+<div class="mx-auto flex min-h-screen max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
+  <header class="flex flex-col gap-1 text-start">
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900">{{ translation.t('saved.title') }}</h1>
+    <p class="text-sm text-slate-500">{{ translation.t('saved.subtitle') }}</p>
+  </header>
+
+  @if (loading()) {
+    <app-loading-spinner [label]="translation.t('saved.loading')" />
+  } @else if (errorMessage()) {
+    <app-empty-state icon="alert" [title]="translation.t('empty.savedError.title')" [message]="errorMessage()!" />
+  } @else {
+    <app-winning-ads-grid
+      [ads]="ads()"
+      emptyTitleKey="empty.savedEmpty.title"
+      emptyMessageKey="empty.savedEmpty.message"
+      (savedChanged)="onSavedChanged($event)"
+    />
+  }
+</div>
